@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Job Tracker API (v1)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/health", "host": ["{{baseUrl}}"], "path": ["api", "v1", "health"] } }
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Create application",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"Acme\",\n  \"role\": \"SWE Intern\",\n  \"status\": \"applied\",\n  \"location\": \"Boston, MA\",\n  \"url\": \"https://example.com\",\n  \"notes\": \"Reached out on LinkedIn\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/applications", "host": ["{{baseUrl}}"], "path": ["api", "v1", "applications"] }
+          }
+        },
+        {
+          "name": "List applications",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/applications?limit=50&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "applications"],
+              "query": [
+                { "key": "limit", "value": "50" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get application by id",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/applications/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "applications", "1"] }
+          }
+        },
+        {
+          "name": "Update application (patch)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"interview\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/applications/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "applications", "1"] }
+          }
+        },
+        {
+          "name": "Delete application",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/v1/applications/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "applications", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reminders",
+      "item": [
+        {
+          "name": "Create reminder",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"application_id\": 1,\n  \"remind_at\": \"2026-04-01T16:00:00Z\",\n  \"message\": \"Follow up\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/reminders", "host": ["{{baseUrl}}"], "path": ["api", "v1", "reminders"] }
+          }
+        },
+        {
+          "name": "List reminders",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/reminders?application_id=1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "reminders"], "query": [{ "key": "application_id", "value": "1" }] }
+          }
+        },
+        {
+          "name": "Update reminder (patch)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"done\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/reminders/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "reminders", "1"] }
+          }
+        },
+        {
+          "name": "Delete reminder",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/v1/reminders/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "reminders", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Summary",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/analytics/summary", "host": ["{{baseUrl}}"], "path": ["api", "v1", "analytics", "summary"] }
+          }
+        }
+      ]
+    }
+  ]
+}
+

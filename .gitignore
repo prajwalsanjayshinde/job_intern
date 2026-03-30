@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+coverage.xml
+.ruff_cache/
+
+job_tracker.db
+*.db
+
+.env
+.DS_Store
