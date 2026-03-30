@@ -1,5 +1,4 @@
 ## Job Tracker API
-
 Internship-ready REST API with:
 - **Versioning**: `/api/v1/*`
 - **OpenAPI/Swagger**: `/docs` and `/openapi.json`
